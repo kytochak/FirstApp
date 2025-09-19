@@ -1,0 +1,97 @@
+﻿<Window x:Class="FirstApp.GeneralWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FirstApp"
+        mc:Ignorable="d"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStyle="None"
+        WindowStartupLocation="CenterScreen"
+        Title="GeneralWindow" Height="550" Width="900">
+
+    <Window.Resources>
+        <Style x:Key="ExitButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatLightBgButton}">
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}"/>
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger  Property="IsMouseOver" Value ="True">
+                    <Setter Property="BitmapEffect">
+                        <Setter.Value>
+                            <DropShadowBitmapEffect Color="Red" ShadowDepth="0"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+
+        </Style>
+
+        <Style x:Key="DockButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatLightBgButton}">
+
+        </Style>
+
+    </Window.Resources>
+
+    <Border CornerRadius="15" Background="White">
+        <Border.Clip>
+            <RectangleGeometry Rect="0 0 900 550" RadiusX="15" RadiusY="15"/>
+        </Border.Clip>
+
+        <Grid Name="MainGrid">
+
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="200"/>
+                <ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+
+            <Button Grid.Column="1" HorizontalAlignment="Right" BorderBrush="Transparent" Background="Transparent" VerticalAlignment="Top" Margin="0 10 10 0" Height="40" Width="40" Style="{StaticResource ExitButton}" Click="ExitButton_Click" Grid.ZIndex ="1">
+                <Image Source="/images/turn-off.png"/>
+            </Button>
+            <Border Height="550" Width="200" CornerRadius="20" Background="#ffffdb">
+                <Border.Clip>
+                    <RectangleGeometry Rect="0 0 200 550" RadiusX="15" RadiusY="15"/>
+                </Border.Clip>
+
+                <Grid Grid.Column="0" x:Name="ChildGrid" Background="Transparent">
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                        <RowDefinition/>
+                    </Grid.RowDefinitions>
+
+                    <Image Grid.Column="0" Grid.Row="0" Source="/images/flowers-removebg-preview.png" Stretch="UniformToFill" Margin="0,0,0,91" Grid.RowSpan="2"/>
+
+                    <Button Grid.Row="1" Height="91.6" Background="Transparent" Content="Главная" FontWeight="Heavy" FontSize="15" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331"  BorderThickness="0" Click="Main_Click"/>
+                    <Button Grid.Row="4" Height="91.6" Background="Transparent" Content="Мои доставки" FontWeight="Heavy" FontSize="15" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331" BorderThickness="0" Click="MyOrdersButton_Click" Margin="10,72,-10,72" Grid.RowSpan="3"/>
+                    <Button Grid.Row="3" Height="91.6" Background="Transparent" Content="Избранное" FontWeight="Heavy" FontSize="15" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331" BorderThickness="0" Click="Zapchasti_Click" Margin="0,0,0,66" Grid.RowSpan="2"/>
+                    <Button Grid.Row="4" Height="91.6" Background="Transparent" Content="Корзина" FontWeight="Heavy" FontSize="15" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331" BorderThickness="0" Click="Korzina_Click"/>
+                    <Button Grid.Row="5" Height="91.6" Background="Transparent" Content="Личный кабинет" FontWeight="Heavy" FontSize="15" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331" BorderThickness="0" Click="Cabinet_Click" Margin="0,72,0,-7" Grid.RowSpan="2"/>
+                    <Button Grid.Row="2" Height="91.6" Background="Transparent" Content="Каталог&#xD;&#xA;&#xA;" FontWeight="Heavy" FontSize="14" Style="{StaticResource MaterialDesignFlatLightBgButton}" Foreground="#376331" BorderThickness="0" Click="DopButton_Click" Margin="0,18,0,47" Grid.RowSpan="2"/>
+
+                </Grid>
+            </Border>
+
+            <StackPanel Grid.ColumnSpan="2" Height="25" VerticalAlignment="Top" MouseDown="Window_Move" Grid.ZIndex ="2"/>
+            <Frame HorizontalAlignment="Center" VerticalAlignment="Center" NavigationUIVisibility="Hidden" Grid.Column="1" Height="550" Width="680" x:Name="MainFrame" Navigated="MainFrame_Navigated">
+
+            </Frame>
+
+        </Grid>
+    </Border>
+</Window>

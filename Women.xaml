@@ -1,0 +1,145 @@
+﻿<Page x:Class="FirstApp.Women"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+      xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+      xmlns:local="clr-namespace:FirstApp"
+      mc:Ignorable="d" 
+      d:DesignHeight="550" d:DesignWidth="680"
+      Title="Women"
+      Background="Transparent">
+
+    <Border Background="White" CornerRadius="15" Padding="20">
+
+        <ScrollViewer VerticalScrollBarVisibility="Hidden" Height="550" VerticalAlignment="Center" >
+            <ScrollViewer.Resources>
+                <Style TargetType="ScrollViewer">
+                    <Setter Property="PanningMode" Value="VerticalOnly"/>
+                    <Setter Property="UseLayoutRounding" Value="True"/>
+                    <Setter Property="ScrollViewer.IsDeferredScrollingEnabled" Value="True"/>
+                </Style>
+            </ScrollViewer.Resources>
+            
+            <StackPanel Background="Transparent">
+
+
+                <TextBlock Text="Сладости" FontSize="28" FontWeight="Bold" Foreground="#1a660a" 
+                   HorizontalAlignment="Center" Margin="0,10,0,10"/>
+
+                <UniformGrid Columns="3" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="10">
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad1.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Сладкий момент" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="110 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Сладкий момент" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad2.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Всё будет вкусно" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="42 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Всё будет вкусно" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad3.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Медовое настроение" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="42 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Медовое настроение" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad4.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Счастье в коробке" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="35 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Счастье в коробке" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad5.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Немного магии" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="67 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Немного магии" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad6.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Десерт для души" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="60 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Десерт для души" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad7.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Ты это заслужила" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="55 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Ты это заслужила" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad8.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Кусочек рая" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="50 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Кусочек рая" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10" Padding="10">
+                        <StackPanel>
+                            <Border BorderBrush="#376331" BorderThickness="0.5">
+                                <Image Source="/images/slad9.jpg" Width="100" Height="100" Margin="0,5,0,10" />
+                            </Border>
+                            <TextBlock Text="Слаще некуда" FontSize="16" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,5" Foreground="#376331"/>
+                            <TextBlock Text="200 руб." FontSize="14" Foreground="Gray" TextAlignment="Center" Margin="0,5" />
+                            <Button Content="Добавить в корзину"  Click="AddToCart_Click" DataContext="{Binding}"  Background="#ffffdb" Foreground="#376331" 
+                            HorizontalAlignment="Center" Tag="Слаще некуда" Margin="0,10,0,0" FontSize="14" Width="200" BorderThickness="0"/>
+                        </StackPanel>
+                    </Border>
+
+                </UniformGrid>
+            </StackPanel>
+        </ScrollViewer>
+    </Border>
+
+</Page>

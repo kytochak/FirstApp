@@ -1,0 +1,72 @@
+﻿<Page x:Class="FirstApp.Details"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d"
+      d:DesignHeight="550" d:DesignWidth="680"
+      Title="BouquetDetails"
+      Background="Transparent">
+
+    <Border Background="White" CornerRadius="15" Padding="20">
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Верхняя панель -->
+            <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,0,0,10">
+                <Button Content="← Назад"
+                        Click="BackButton_Click"
+                        Background="#ffffdb"
+                        Foreground="#376331"
+                        BorderThickness="0"
+                        Width="100"
+                        Height="35"
+                        FontWeight="Bold"
+                        HorizontalAlignment="Left"/>
+            </StackPanel>
+
+            <!-- Основной блок -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Картинка букета -->
+                <Border BorderBrush="#376331" BorderThickness="2" CornerRadius="10" Margin="10">
+                    <Image x:Name="BouquetImage"
+                           Width="200" Height="200"
+                           Stretch="Uniform"/>
+                </Border>
+
+                <!-- Текст и кнопки -->
+                <StackPanel Grid.Column="1" Margin="20,0,0,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="BouquetName"
+                               FontSize="28"
+                               FontWeight="Bold"
+                               Foreground="#376331"
+                               Margin="0,0,0,20"
+                               TextWrapping="Wrap"/>
+                    <TextBlock x:Name="BouquetPrice"
+                               FontSize="20"
+                               Foreground="Gray"
+                               Margin="0,0,0,20"/>
+                    <Button Content="Добавить в корзину"
+                            Click="AddToCart_Click"
+                            Background="#ffffdb"
+                            Foreground="#376331"
+                            BorderThickness="0"
+                            Width="200"
+                            Height="40"
+                            FontSize="16"
+                            HorizontalAlignment="Left"
+                            Tag="{Binding}"/>
+                </StackPanel>
+            </Grid>
+        </Grid>
+    </Border>
+</Page>

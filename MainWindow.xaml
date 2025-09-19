@@ -1,0 +1,65 @@
+﻿<Window x:Class="FirstApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FirstApp"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        mc:Ignorable="d"
+        Title="MyFirstUI" Height="510" Width="800"
+        ResizeMode="NoResize"
+        AllowsTransparency="True"
+        Background="Transparent"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None">
+
+    <Window.Resources>
+        <Style x:Key="ExitButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatLightBgButton}">
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Grid>
+                            <Ellipse x:Name="ellipse" Fill="{TemplateBinding Background}" Stroke="{TemplateBinding BorderBrush}" StrokeThickness="{TemplateBinding BorderThickness}" />
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="BitmapEffect">
+                        <Setter.Value>
+                            <DropShadowBitmapEffect Color="Red" ShadowDepth="0"/>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        
+       
+    </Window.Resources>
+
+
+    
+
+    <Border  CornerRadius="20" Background="White" MouseDown="Window_Move">
+        <Border.Effect>
+            <DropShadowEffect Color="White" ShadowDepth="0"/>
+        </Border.Effect>
+        <Grid>
+            
+            <Button x:Name="ExitButton" Background="Transparent" BorderBrush="Transparent" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,20,20,0" Style="{StaticResource ExitButton}" Click="ExitButton_Click" Width="40" Height="40" >
+
+                <Image Source="/images/turn-off.png" />
+
+            </Button>
+
+            <Frame VerticalAlignment="Center" HorizontalAlignment="Center" Height="460" Width="580" x:Name="MainFrame" NavigationUIVisibility="Hidden"/>
+
+
+        </Grid>
+    </Border>
+</Window>
